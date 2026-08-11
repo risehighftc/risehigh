@@ -27,6 +27,7 @@ interface MemberData {
   firstName: string
   lastName: string
   role: 'admin' | 'mentor' | 'student' | 'guest'
+  subteam: '' | 'outreach' | 'mechanical_electrical' | 'software' | 'design'
 }
 
 export function AddMemberForm({ onMemberAdded, onCancel }: AddMemberFormProps) {
@@ -37,7 +38,8 @@ export function AddMemberForm({ onMemberAdded, onCancel }: AddMemberFormProps) {
     confirmPassword: '',
     firstName: '',
     lastName: '',
-    role: 'student'
+    role: 'student',
+    subteam: ''
   })
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState('')
@@ -133,6 +135,7 @@ export function AddMemberForm({ onMemberAdded, onCancel }: AddMemberFormProps) {
           team_id: team.id,
           user_id: authData.user.id,
           role: memberData.role,
+          subteam: memberData.subteam || null,
           first_name: memberData.firstName,
           last_name: memberData.lastName,
           email: memberData.email,
@@ -204,6 +207,25 @@ export function AddMemberForm({ onMemberAdded, onCancel }: AddMemberFormProps) {
         </Select>
         <p className="text-sm text-muted-foreground">
           Admins can manage team members and settings. Mentors and students have access to team features.
+        </p>
+      </div>
+
+      <div className="space-y-2">
+        <Label htmlFor="subteam">Subteam</Label>
+        <Select value={memberData.subteam} onValueChange={(value) => handleInputChange('subteam', value)}>
+          <SelectTrigger>
+            <SelectValue placeholder="Select subteam" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="">No subteam</SelectItem>
+            <SelectItem value="outreach">Outreach</SelectItem>
+            <SelectItem value="mechanical_electrical">Mechanical/Electrical</SelectItem>
+            <SelectItem value="software">Software</SelectItem>
+            <SelectItem value="design">Design</SelectItem>
+          </SelectContent>
+        </Select>
+        <p className="text-sm text-muted-foreground">
+          Assign this student to one of the team subgroups for outreach, build, software, or design.
         </p>
       </div>
 
